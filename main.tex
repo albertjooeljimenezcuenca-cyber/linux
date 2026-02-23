@@ -1,0 +1,312 @@
+\documentclass{article}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{graphicx} % Required for inserting images
+
+\title{tarea1}
+\author{Albert Jooel Jimenez Cuenca}
+\date{February 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+
+% Configuración de colores para código
+\definecolor{codebg}{rgb}{0.95,0.95,0.95}
+\definecolor{codetext}{rgb}{0.1,0.1,0.1}
+\lstset{
+	backgroundcolor=\color{codebg},
+	basicstyle=\small\ttfamily\color{codetext},
+	frame=single,
+	breaklines=true,
+	language=bash,
+	captionpos=b
+}
+
+% Título del manual
+\title{MANUAL DE LINUX PARA ADMINISTRADORES DE SISTEMA}
+\author{Estudiante de Informática}
+\date{\today}
+\maketitle
+\tableofcontents
+\newpage
+
+% TABLA DE USO DE IA Y PROMPT
+\section*{TABLA: USO DE IA Y PROMPT EN LA ELABORACIÓN DEL MANUAL}
+\begin{tabularx}{\textwidth}{|X|X|}
+	\hline
+	\textbf{COMPONENTE DEL MANUAL} & \textbf{PROMPT UTILIZADO Y CONTRIBUCIÓN DE LA IA} \\
+	\hline
+	Comandos Básicos & Prompt: "Generar lista de 5 comandos básicos de Linux para admins, con 2-3 ejemplos prácticos por comando". IA aportó selección de comandos relevantes y validación de sintaxis. \\
+	\hline
+	Comandos Avanzados & Prompt: "Identificar 4 comandos avanzados de administración de sistemas Linux, con ejemplos relacionados a gestión de procesos y almacenamiento". IA sugirió casos de uso reales y explicación de parámetros. \\
+	\hline
+	Programación Shell & Prompt: "Diseñar ejemplos sencillos de estructuras de programación shell (condicionales, bucles) enfocados en administración de sistemas". IA desarrolló scripts ajustados a necesidades de admins y verificó su funcionalidad. \\
+	\hline
+	Errores Comunes y Soluciones & Prompt: "Listar 6 errores frecuentes en Linux para admins, indicar causa y solución". IA compiló casos habituales y fuentes de referencia técnica. \\
+	\hline
+	Tuberías & Prompt: "Crear 3 ejemplos de tuberías útiles para administración, explicando el flujo de datos". IA diseñó combinaciones de comandos prácticas y detalló su funcionamiento. \\
+	\hline
+\end{tabularx}
+\newpage
+
+\
+% SECCIÓN 1: COMANDOS BÁSICOS
+\section{COMANDOS BÁSICOS DE ADMINISTRACIÓN}
+Comandos esenciales para gestión diaria de sistemas Linux.
+
+\subsection{1.1 \texttt{ls} - Listar contenido de directorios}
+Muestra archivos y carpetas en el directorio actual o especificado.
+\begin{lstlisting}[caption=Ejemplos de \texttt{ls}]
+% Listar contenido con detalles (permisos, tamaño, fecha)
+ls -l%
+
+% Listar todos los archivos (incluyendo ocultos)
+ls -a
+
+% Listar contenido de /var/log con formato largo y ordenado por tamaño
+ls -lhS /var/log
+\end{lstlisting}
+
+\subsection{1.2 \texttt{cd} - Cambiar directorio}
+Navega entre directorios del sistema.
+\begin{lstlisting}[caption=Ejemplos de \texttt{cd}]
+% Ir al directorio personal del usuario actual
+cd ~
+
+% Navegar a un directorio específico (ruta absoluta)
+cd /etc/apache2
+
+% Volver al directorio anterior visitado
+cd -
+\end{lstlisting}
+
+\subsection{1.3 \texttt{sudo} - Ejecutar comando con privilegios de superusuario}
+Permite realizar operaciones que requieren permisos de root.
+\begin{lstlisting}[caption=Ejemplos de \texttt{sudo}]
+% Actualizar lista de paquetes del sistema (Debian/Ubuntu)
+sudo apt update
+
+% Editar archivo de configuración de red con privilegios
+sudo nano /etc/network/interfaces
+
+% Ejecutar shell de superusuario para múltiples operaciones
+sudo -i
+\end{lstlisting}
+
+
+% SECCIÓN 2: COMANDOS AVANZADOS
+\section{COMANDOS AVANZADOS DE ADMINISTRACIÓN}
+Herramientas para gestión profunda de recursos y servicios.
+
+\subsection{2.1 \texttt{systemctl} - Gestionar servicios del sistema}
+Controla el sistema de inicio systemd y sus servicios.
+\begin{lstlisting}[caption=Ejemplos de \texttt{systemctl}]
+% Ver estado del servicio de base de datos MySQL
+systemctl status mysql.service
+
+% Iniciar y habilitar el servicio de Apache para que arranque con el sistema
+systemctl start apache2
+systemctl enable apache2
+
+% Reiniciar servicio de firewall después de cambios en configuración
+systemctl restart ufw
+\end{lstlisting}
+
+\subsection{2.2 \texttt{lvm} - Gestionar volúmenes lógicos}
+Administra espacios de almacenamiento flexibles.
+\begin{lstlisting}[caption=Ejemplos de \texttt{lvm}]
+# Ver información de volúmenes lógicos, grupos y físicos%
+lvdisplay
+vgdisplay
+pvdisplay
+
+#  Crear un volumen lógico de 10GB en el grupo vg01
+lvcreate -L 10G -n lv_datos vg01
+
+#  Extender un volumen lógico a 20GB y actualizar el sistema de archivos%
+lvextend -L 20G /dev/vg01/lv_datos
+resize2fs /dev/vg01/lv_datos
+\end{lstlisting}
+
+\subsection{2.3 \texttt{tcpdump} - Capturar y analizar tráfico de red}
+Registra paquetes de red para depuración y monitoreo.
+\begin{lstlisting}[caption=Ejemplos de \texttt{tcpdump}]
+% Capturar tráfico en la interfaz eth0 y guardar en archivo
+tcpdump -i eth0 -w captura_red.pcap
+
+% Mostrar tráfico HTTP en el puerto 80, sin resolver nombres
+tcpdump -i eth0 port 80 -n
+
+% Filtrar tráfico desde una IP específica (192.168.1.100)
+tcpdump src 192.168.1.100
+\end{lstlisting}
+
+
+% SECCIÓN 3: PROGRAMACIÓN SHELL PARA ADMINISTRACIÓN
+\section{PROGRAMACIÓN SHELL: ESTRUCTURAS Y EJEMPLOS}
+Scripts sencillos para automatizar tareas de administración.
+
+\subsection{3.1 Estructuras condicionales (\texttt{if-elif-else})}
+Ejemplo: Verificar si un servicio está activo y reiniciarlo si es necesario.
+\begin{lstlisting}[caption=Script de verificación de servicio]
+#!/bin/bash
+SERVICIO="nginx"
+
+# Comprobar estado del servicio
+if systemctl is-active --quiet $SERVICIO; then
+	echo "El servicio $SERVICIO está activo"
+elif systemctl is-failed --quiet $SERVICIO; then
+	echo "El servicio $SERVICIO falló, reiniciando..."
+	sudo systemctl restart $SERVICIO
+else
+	echo "El servicio $SERVICIO está inactivo, iniciando..."
+	sudo systemctl start $SERVICIO
+fi
+\end{lstlisting}
+
+\subsection{3.2 Bucles (\texttt{for} y \texttt{while})}
+Ejemplo 1 (\texttt{for}): Copiar archivos de log antiguos a un directorio de respaldo.
+\begin{lstlisting}[caption=Script de respaldo de logs con bucle for]
+#!/bin/bash
+DIR_LOGS="/var/log/apache2"
+DIR_RESPALDO="/backup/logs_apache"
+mkdir -p $DIR_RESPALDO
+
+# Copiar archivos .log con más de 7 días de antigüedad
+for ARCHIVO in $(find $DIR_LOGS -name "*.log" -mtime +7); do
+	cp $ARCHIVO $DIR_RESPALDO
+	echo "Respaldo realizado: $ARCHIVO"
+done
+\end{lstlisting}
+
+Ejemplo 2 (\texttt{while}): Monitorear uso de disco hasta que supere un umbral.
+\begin{lstlisting}[caption=Script de monitoreo de disco con bucle while]
+#!/bin/bash
+UMBRAL=80
+PARTICION="/dev/sda1"
+
+while true; do
+	USO=$(df -h $PARTICION | grep $PARTICION | awk '{print $5}' | sed 's/%//')
+	if [ $USO -ge $UMBRAL ]; then
+		echo "ALERTA: Uso de disco en $PARTICION es del $USO%"
+		break
+	fi
+	sleep 300 # Esperar 5 minutos antes de volver a comprobar
+done
+\end{lstlisting}
+
+\subsection{3.3 Estructuras de control (\texttt{case})}
+Ejemplo: Menú básico para gestión de usuarios.
+\begin{lstlisting}[caption=Script de menú con case]
+#!/bin/bash
+echo "Gestión de usuarios - Menú"
+echo "1. Crear usuario"
+echo "2. Eliminar usuario"
+echo "3. Salir"
+read -p "Seleccione una opción: " OPCION
+
+case $OPCION in
+	1)
+		read -p "Ingrese nombre de usuario a crear: " USUARIO
+		sudo useradd -m $USUARIO
+		echo "Usuario $USUARIO creado"
+		;;
+	2)
+		read -p "Ingrese nombre de usuario a eliminar: " USUARIO
+		sudo userdel -r $USUARIO
+		echo "Usuario $USUARIO eliminado"
+		;;
+	3)
+		echo "Saliendo..."
+		exit 0
+		;;
+	*)
+		echo "Opción no válida"
+		;;
+esac
+\end{lstlisting}
+
+
+% SECCIÓN 4: ERRORES COMUNES, CAUSAS Y SOLUCIONES
+\section{ERRORES COMUNES DEL SISTEMA}
+
+\begin{itemize}
+	\item \textbf{Error: "Permission denied"}
+		- \textbf{Causa}: El usuario no tiene permisos suficientes para acceder o modificar un archivo/directorio, o ejecutar un comando.
+		- \textbf{Solución}: Usar \texttt{sudo} para operaciones que requieran privilegios de root, o ajustar permisos con \texttt{chmod} o propietario con \texttt{chown}.
+
+	\item \textbf{Error: "No space left on device"}
+		- \textbf{Causa}: La partición de disco está llena por archivos grandes, logs acumulados o volúmenes sin espacio disponible.
+		- \textbf{Solución}: Identificar archivos grandes con \texttt{du -sh *}, eliminar o mover respaldos antiguos, o extender la partición con herramientas como \texttt{lvextend} (si usa LVM).
+
+	\item \textbf{Error: "Service failed to start"}
+		- \textbf{Causa}: Archivo de configuración con sintaxis incorrecta, puerto ya en uso o dependencias del servicio no cumplidas.
+		- \textbf{Solución}: Revisar logs del servicio con \texttt{journalctl -u nombre\_servicio.service}, corregir configuración o liberar puerto con \texttt{lsof -i :numero\_puerto}.
+
+	\item \textbf{Error: "Could not resolve host"}
+		- \textbf{Causa}: Configuración incorrecta de DNS, problemas de conectividad a servidores de nombres o archivo \texttt{/etc/resolv.conf} mal configurado.
+		- \textbf{Solución}: Verificar \texttt{/etc/resolv.conf}, probar conexión a DNS con \texttt{ping 8.8.8.8} (Google DNS) o ajustar configuración de red.
+
+	\item \textbf{Error: "File not found"}
+		- \textbf{Causa}: Ruta especificada es incorrecta, archivo fue eliminado o hay errores de escritura en el comando.
+		- \textbf{Solución}: Verificar la ruta con \texttt{ls} o \texttt{find}, corregir la sintaxis del comando o restaurar el archivo desde respaldo.
+
+	\item \textbf{Error: "Kernel panic - not syncing"}
+		- \textbf{Causa}: Problemas graves con el kernel (incompatibilidad de hardware, módulos corruptos o fallos en disco duro).
+		- \textbf{Solución}: Reiniciar el sistema, probar con una versión anterior del kernel desde el gestor de arranque, o verificar integridad del disco con \texttt{fsck}.
+\end{itemize}
+
+
+% SECCIÓN 5: TUBERÍAS (\texttt{|})
+\section{TUBERÍAS: COMBINAR COMANDOS PARA TAREAS ESPECÍFICAS}
+Las tuberías redirigen la salida de un comando como entrada de otro.
+
+\subsection{5.1 Ejemplo 1: Filtrar procesos activos}
+Listar procesos relacionados con Apache y mostrar su uso de memoria.
+\begin{lstlisting}[caption=Tubería para filtrar procesos Apache]
+% Mostrar procesos de apache2 y ordenar por uso de memoria
+ps aux | grep apache2 | grep -v grep | sort -k4 -r
+\end{lstlisting}
+- \texttt{ps aux}: Lista todos los procesos.
+- \texttt{grep apache2}: Filtra líneas con "apache2".
+- \texttt{grep -v grep}: Excluye la línea del propio comando grep.
+- \texttt{sort -k4 -r}: Ordena por la cuarta columna (uso de memoria) de forma descendente.
+
+\subsection{5.2 Ejemplo 2: Analizar logs de acceso}
+Contar las IPs que más acceden al servidor web y mostrar las 5 principales.
+\begin{lstlisting}[caption=Tubería para analizar logs de acceso]
+% Procesar archivo de log de Apache y contar IPs
+cat /var/log/apache2/access.log | awk '{print $1}' | sort | uniq -c | sort -nr | head -n 5
+\end{lstlisting}
+- \texttt{cat}: Muestra contenido del archivo de log.
+- \texttt{awk '{print $1}'}: Extrae la primera columna (IP de origen).
+- \texttt{sort}: Ordena las IPs.
+- \texttt{uniq -c}: Cuenta ocurrencias de cada IP.
+- \texttt{sort -nr}: Ordena por número de ocurrencias de forma descendente.
+- \texttt{head -n 5}: Muestra las 5 IPs con más accesos.
+
+\subsection{5.3 Ejemplo 3: Verificar integridad de archivos de paquetes}
+Listar paquetes instalados y filtrar aquellos con archivos modificados.
+\begin{lstlisting}[caption=Tubería para verificar paquetes (Debian/Ubuntu)]
+% Comprobar paquetes y mostrar archivos modificados
+dpkg -l | grep ii | awk '{print $2}' | xargs debsums -c | head -n 10
+\end{lstlisting}
+- \texttt{dpkg -l}: Lista todos los paquetes instalados.
+- \texttt{grep ii}: Filtra paquetes completamente instalados.
+- \texttt{awk '{print $2}'}: Extrae nombres de paquetes.
+- \texttt{xargs debsums -c}: Verifica cada paquete y muestra archivos modificados.
+- \texttt{head -n 10}: Limita la salida a los primeros 10 resultados.
+
+\end{document}
+\end{document}
